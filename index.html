@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Syed M. Hussnain Shah — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0B1F3A;
+    --blue:    #1A4FBD;
+    --accent:  #00C2CB;
+    --light:   #F0F6FF;
+    --muted:   #6B7A99;
+    --text:    #1C1C2E;
+    --white:   #FFFFFF;
+    --border:  #D4E1F7;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #E8EEF8;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.18);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #F0F6FF 0%, #E0ECFF 60%, #D0E4FF 100%);
+    padding: 48px 48px 36px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid #1A4FBD;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(0,194,203,0.08);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40%;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(26,79,189,0.05);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    position: relative; z-index: 1;
+  }
+
+  .avatar {
+    width: 86px; height: 86px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #1A4FBD);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px; font-weight: 700; color: white;
+    flex-shrink: 0;
+    border: 3px solid rgba(255,255,255,0.2);
+  }
+
+  .header-text h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .header-text .tagline {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--blue);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .contact-bar {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: relative; z-index: 1;
+  }
+
+  .contact-bar a {
+    display: flex; align-items: center; gap: 7px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 6px 14px;
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: all 0.2s;
+    box-shadow: 0 1px 4px rgba(26,79,189,0.08);
+  }
+  .contact-bar a:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+    transform: translateY(-1px);
+  }
+  .contact-bar a svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ── BODY ── */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 0;
+  }
+
+  .main-col { padding: 36px 36px 36px 48px; border-right: 1px solid var(--border); }
+  .side-col  { padding: 36px 36px 36px 32px; background: var(--light); }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 32px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 18px;
+    display: inline-block;
+  }
+
+  /* ── SUMMARY ── */
+  .summary p {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #3A4560;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-item { margin-bottom: 22px; }
+  .exp-item:last-child { margin-bottom: 0; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .exp-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .exp-date {
+    font-size: 11.5px;
+    color: var(--white);
+    background: var(--blue);
+    padding: 2px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .exp-org {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .exp-org a { color: var(--accent); text-decoration: none; }
+  .exp-org a:hover { text-decoration: underline; }
+
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li {
+    font-size: 13px;
+    color: #3A4560;
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 5px;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 2px;
+  }
+
+  /* award badge */
+  .award-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #FFF4D6, #FFE8A0);
+    border: 1px solid #F0C040;
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #7A5500;
+  }
+
+  /* ── PROJECT ── */
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    transition: box-shadow 0.2s;
+  }
+  .project-card:hover { box-shadow: 0 4px 20px rgba(26,79,189,0.1); }
+  .project-card:last-child { margin-bottom: 0; }
+
+  .project-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--text); margin-bottom: 3px;
+  }
+  .project-type {
+    font-size: 11.5px; color: var(--blue);
+    font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .project-desc {
+    font-size: 12.5px; color: #3A4560;
+    line-height: 1.6; margin-bottom: 10px;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+  }
+  .tag {
+    font-size: 11px; font-weight: 500;
+    background: var(--light); color: var(--blue);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2px 9px;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600;
+    color: var(--blue); text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 10px;
+    transition: all 0.2s;
+  }
+  .project-link:hover {
+    background: var(--blue); color: white;
+    border-color: var(--blue);
+  }
+
+  /* ── SIDEBAR: SKILLS ── */
+  .skill-group { margin-bottom: 20px; }
+  .skill-group-title {
+    font-size: 11px; font-weight: 600;
+    color: var(--muted); letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    font-size: 12px; font-weight: 500;
+    background: white; color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 10px;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .edu-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--text); margin-bottom: 2px;
+  }
+  .edu-detail {
+    font-size: 12px; color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .edu-badge {
+    display: inline-block;
+    background: #E8F4FF; color: var(--blue);
+    font-size: 10.5px; font-weight: 600;
+    border-radius: 4px; padding: 2px 7px;
+    margin-bottom: 6px;
+  }
+  .edu-link {
+    display: block; font-size: 11.5px;
+    color: var(--blue); text-decoration: none;
+  }
+  .edu-link:hover { text-decoration: underline; }
+
+  /* ── LANGUAGES ── */
+  .lang-item {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .lang-flag {
+    font-size: 20px;
+  }
+  .lang-name { font-size: 13px; font-weight: 500; color: var(--text); }
+
+  /* ── INTERESTS ── */
+  .interest-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .interest-item {
+    background: white;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .interest-item span { display: block; font-size: 18px; margin-bottom: 2px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    padding: 14px 48px;
+    text-align: center;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.3px;
+  }
+
+  @media (max-width: 680px) {
+    .body { grid-template-columns: 1fr; }
+    .main-col { padding: 28px 24px; border-right: none; border-bottom: 1px solid var(--border); }
+    .side-col { padding: 28px 24px; }
+    .header { padding: 32px 24px 28px; }
+    .header-text h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="avatar" style="background:none; border:3px solid rgba(255,255,255,0.3); overflow:hidden; padding:0;">
+      <img src="image.png" style="width:100%; height:100%; object-fit:cover; object-position: center top;" alt="Syed M. Hussnain Shah"/>
+    </div>
+      <div class="header-text">
+        <h1>Syed M. Hussnain Shah</h1>
+        <div class="tagline">Frontend Web Developer &nbsp;·&nbsp; Technical Lead &nbsp;·&nbsp; UI/UX Enthusiast</div>
+      </div>
+    </div>
+    <div class="contact-bar">
+      <a href="mailto:smhshah492@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        smhshah492@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/syedmhussnainshah" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zm2-3a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/SMHShah" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        github.com/SMHShah
+      </a>
+      <a href="https://www.instagram.com/syedm.hussnainshah/" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.threads.com/@syedm.hussnainshah" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-5h2v2h-2zm0-8h2v6h-2z"/></svg>
+        Threads
+      </a>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+
+      <!-- SUMMARY -->
+      <div class="section summary">
+        <div class="section-title">Professional Summary</div>
+        <p>Motivated and passionate Frontend Web Developer with hands-on experience building responsive, modern websites using HTML, CSS, and JavaScript. Demonstrated leadership as Technical Lead at Race Pakistan 2026 — securing sponsorship, managing social media, and helping the team win the <strong>EIE Spirit of the Race Award</strong>. Committed to creating impactful digital experiences and continuously advancing technical skills. Open to internships, entry-level, and teaching-related opportunities.</p>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section">
+        <div class="section-title">Experience</div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Technical Lead</div>
+            <div class="exp-date">2026</div>
+          </div>
+          <div class="exp-org">
+            <a href="https://rocketsquad0.github.io/Official-Website/" target="_blank">Rocket Squad</a>
+            &nbsp;·&nbsp; <a href="https://www.racepakistan.com/" target="_blank">Race Pakistan 2026</a> &nbsp;·&nbsp;
+            <a href="https://www.eiengineerings.com/" target="_blank">Sponsored by EIE</a>
+          </div>
+          <ul class="exp-bullets">
+            <li>Led technical operations and contributed to the engineering design of the race car.</li>
+            <li>Managed all team social media accounts and created professional content and posts.</li>
+            <li>Designed and prepared portfolio materials to represent the team professionally.</li>
+            <li>Conducted LinkedIn outreach and successfully secured <strong>Electronic Interconnect Engineering (EIE)</strong> as official team sponsor.</li>
+            <li>Played a key role in achieving Race Pakistan participation through Al-Khair Secondary School.</li>
+          </ul>
+          <div class="award-badge">🏆 EIE Spirit of the Race Award — Race Pakistan 2026</div>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section">
+        <div class="section-title">Projects</div>
+
+        <div class="project-card">
+          <div class="project-name">Scroll-N-Buy</div>
+          <div class="project-type">E-Commerce Website</div>
+          <div class="project-desc">
+            A fully functional multi-page e-commerce website built from scratch. Includes Home, Shop, Cart, Wishlist, About, Contact, New Arrivals, and Product Detail pages — demonstrating strong understanding of web structure, navigation, and user experience.
+          </div>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Responsive Design</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">VS Code</span>
+          </div>
+          <a class="project-link" href="https://github.com/SMHShah/Scroll-N-Buy" target="_blank">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDE COLUMN -->
+    <div class="side-col">
+
+      <!-- SKILLS -->
+      <div class="section">
+        <div class="section-title">Technical Skills</div>
+        <div class="skill-group">
+          <div class="skill-group-title">Languages & Web</div>
+          <div class="skill-pills">
+            <span class="skill-pill">HTML5</span>
+            <span class="skill-pill">CSS3</span>
+            <span class="skill-pill">JavaScript</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Design & Dev</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Responsive Design</span>
+            <span class="skill-pill">UI/UX Design</span>
+            <span class="skill-pill">Web Development</span>
+            <span class="skill-pill">GitHub</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Professional</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Leadership</span>
+            <span class="skill-pill">Communication</span>
+            <span class="skill-pill">Team Collaboration</span>
+            <span class="skill-pill">Social Media</span>
+            <span class="skill-pill">Time Management</span>
+            <span class="skill-pill">Adaptability</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section">
+        <div class="section-title">Education</div>
+        <div class="edu-card">
+          <div class="edu-name">Al-Khair Secondary School</div>
+          <div class="edu-badge">Welfare Institution</div>
+          <div class="edu-detail">Matriculation (SSC) — In Progress</div>
+          <a class="edu-link" href="https://iak.ngo/" target="_blank">🔗 iak.ngo</a>
+        </div>
+      </div>
+
+      <!-- LANGUAGES -->
+      <div class="section">
+        <div class="section-title">Languages</div>
+        <div class="lang-item">
+          <div class="lang-flag">🇬🇧</div>
+          <div class="lang-name">English</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-flag">🇵🇰</div>
+          <div class="lang-name">Urdu</div>
+        </div>
+      </div>
+
+      <!-- INTERESTS -->
+      <div class="section">
+        <div class="section-title">Interests</div>
+        <div class="interest-grid">
+          <div class="interest-item"><span>🌐</span>Web Dev</div>
+          <div class="interest-item"><span>🎮</span>Game Dev</div>
+          <div class="interest-item"><span>🎨</span>UI/UX</div>
+          <div class="interest-item"><span>🤖</span>AI Tools</div>
+          <div class="interest-item" style="grid-column: span 2;"><span>📚</span>Educational Technology</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    References available upon request &nbsp;·&nbsp; Open to internships, entry-level & teaching-related opportunities
+  </div>
+
+</div>
+</body>
+</html>
